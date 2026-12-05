@@ -3,160 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emon Gaming Topup - দ্রুত গেমিং টপ-আপ</title>
+    <title>Emon Gaming Topup - ফাস্ট ও বিশ্বস্ত গেম টপ-আপ</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #0f172a; color: #f8fafc; line-height: 1.6; }
-        header { background: linear-gradient(135deg, #1e293b, #0f172a); padding: 20px; text-align: center; border-bottom: 2px solid #38bdf8; }
-        header h1 { color: #38bdf8; font-size: 24px; }
-        header p { color: #94a3b8; font-size: 14px; }
-        .container { max-width: 600px; margin: 20px auto; padding: 15px; }
-        .card { background: #1e293b; border-radius: 12px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-        .step-title { font-size: 18px; font-weight: bold; color: #38bdf8; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-        .step-num { background: #38bdf8; color: #0f172a; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; }
-        input, select { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 16px; margin-top: 5px; }
-        input:focus { outline: none; border-color: #38bdf8; }
-        .packages { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-        .pkg-item { background: #0f172a; border: 2px solid #334155; border-radius: 8px; padding: 12px; text-align: center; cursor: pointer; transition: 0.2s; }
-        .pkg-item.active { border-color: #38bdf8; background: #1e3a8a; }
-        .pkg-diamond { font-weight: bold; font-size: 16px; color: #fff; }
-        .pkg-price { color: #38bdf8; font-size: 14px; margin-top: 4px; }
-        .payment-methods { display: flex; gap: 10px; margin-bottom: 15px; }
-        .pay-btn { flex: 1; padding: 12px; border-radius: 8px; border: 2px solid #334155; background: #0f172a; color: #fff; font-weight: bold; cursor: pointer; text-align: center; }
-        .pay-btn.active { border-color: #e11d48; background: #4c0519; }
-        .pay-btn.nagad.active { border-color: #f97316; background: #431407; }
-        .payment-info { background: #0f172a; padding: 12px; border-radius: 8px; border-left: 4px solid #38bdf8; font-size: 14px; margin-bottom: 15px; }
-        .submit-btn { width: 100%; padding: 15px; background: #22c55e; color: #fff; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        .submit-btn:hover { background: #16a34a; }
+        body { background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%); color: #f8fafc; line-height: 1.6; padding-bottom: 80px; }
+        
+        /* হেডার ও নোটিশ বার */
+        header { background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px); padding: 15px; text-align: center; border-bottom: 2px solid #0ea5e9; box-shadow: 0 4px 20px rgba(14, 165, 233, 0.25); position: sticky; top: 0; z-index: 100; }
+        header h1 { background: linear-gradient(90deg, #38bdf8, #818cf8, #f472b6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+        header p { color: #94a3b8; font-size: 12px; }
+        
+        .notice-bar { background: linear-gradient(90deg, #0284c7, #4f46e5); color: #fff; padding: 7px 10px; font-size: 13px; font-weight: 500; text-align: center; }
+
+        .container { max-width: 550px; margin: 15px auto; padding: 0 15px; }
+
+        /* ইউটিউবার প্রোমো ব্যানার স্লাইডার */
+        .banner-wrapper { position: relative; border-radius: 16px; overflow: hidden; margin-bottom: 20px; border: 2px solid #38bdf8; box-shadow: 0 8px 25px rgba(56, 189, 248, 0.25); }
+        .banner-slide { display: none; padding: 22px 20px; text-align: left; position: relative; min-height: 145px; flex-direction: column; justify-content: center; }
+        .banner-slide.active { display: flex; animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
+
+        .banner-1 { background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #be123c 100%); }
+        .banner-2 { background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #0284c7 100%); }
+        .banner-3 { background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #ea580c 100%); }
+
+        .yt-tag { display: inline-block; background: #ef4444; color: #fff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 20px; width: fit-content; margin-bottom: 8px; box-shadow: 0 2px 8px rgba(239, 68, 68, 0.5); }
+        .banner-title { font-size: 20px; font-weight: 800; color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,0.5); line-height: 1.3; }
+        .banner-sub { font-size: 13px; color: #e2e8f0; margin-top: 5px; }
+
+        /* কার্ড ডিজাইন */
+        .card { background: rgba(30, 41, 59, 0.75); border: 1px solid rgba(56, 189, 248, 0.2); border-radius: 16px; padding: 18px; margin-bottom: 18px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); }
+        .step-title { font-size: 16px; font-weight: 700; color: #f8fafc; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+        .step-num { background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; box-shadow: 0 0 10px rgba(56, 189, 248, 0.5); }
+
+        /* গেম সিলেক্টর কার্ড */
+        .game-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+        .game-card { background: #0f172a; border: 2px solid #334155; border-radius: 12px; padding: 12px; text-align: center; cursor: pointer; transition: 0.3s; }
+        .game-card.active { border-color: #38bdf8; background: linear-gradient(145deg, #1e3a8a, #0f172a); box-shadow: 0 0 15px rgba(56, 189, 248, 0.3); transform: translateY(-2px); }
+        .game-icon { font-size: 26px; margin-bottom: 4px; }
+        .game-name { font-size: 14px; font-weight: bold; color: #fff; }
+
+        input { width: 100%; padding: 13px; border-radius: 10px; border: 1px solid #334155; background: #090d16; color: #fff; font-size: 15px; transition: 0.3s; }
+        input:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 10px rgba(56, 189, 248, 0.2); }
+
+        /* প্যাকেজ গ্রিড */
+        .packages { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .pkg-item { position: relative; background: #0f172a; border: 2px solid #334155; border-radius: 12px; padding: 15px 10px; text-align: center; cursor: pointer; transition: 0.25s; overflow: hidden; }
+        .pkg-item.active { border-color: #38bdf8; background: linear-gradient(145deg, #172554, #0f172a); box-shadow: 0 0 15px rgba(56, 189, 248, 0.35); transform: scale(1.02); }
+        .badge { position: absolute; top: 0; right: 0; background: #ef4444; color: #fff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-bottom-left-radius: 8px; }
+        .badge.popular { background: #f59e0b; color: #000; }
+        .pkg-diamond { font-weight: 700; font-size: 15px; color: #f8fafc; }
+        .pkg-price { color: #38bdf8; font-size: 15px; font-weight: bold; margin-top: 5px; background: rgba(56, 189, 248, 0.1); display: inline-block; padding: 2px 10px; border-radius: 20px; }
+
+        /* পেমেন্ট সেকশন */
+        .payment-methods { display: flex; gap: 12px; margin-bottom: 15px; }
+        .pay-btn { flex: 1; padding: 13px; border-radius: 10px; border: 2px solid #334155; background: #0f172a; color: #fff; font-weight: bold; font-size: 16px; cursor: pointer; text-align: center; transition: 0.3s; }
+        .pay-btn.active { border-color: #e11d48; background: linear-gradient(135deg, #881337, #4c0519); box-shadow: 0 0 15px rgba(225, 29, 72, 0.3); }
+        .pay-btn.nagad.active { border-color: #f97316; background: linear-gradient(135deg, #9a3412, #431407); box-shadow: 0 0 15px rgba(249, 115, 22, 0.3); }
+        
+        .payment-info { background: #090d16; padding: 14px; border-radius: 12px; border: 1px dashed #38bdf8; font-size: 13px; margin-bottom: 14px; }
+        .number-box { display: flex; align-items: center; justify-content: space-between; background: #1e293b; padding: 10px 12px; border-radius: 8px; margin-top: 8px; }
+        .copy-btn { background: #38bdf8; color: #0f172a; border: none; padding: 6px 12px; border-radius: 6px; font-weight: bold; font-size: 12px; cursor: pointer; }
+
+        /* সাবমিট বাটন */
+        .submit-btn { width: 100%; padding: 16px; background: linear-gradient(90deg, #16a34a, #22c55e); color: #fff; border: none; border-radius: 12px; font-size: 18px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 15px rgba(34, 197, 94, 0.4); transition: 0.3s; }
+
+        /* ফ্লোটিং হোয়াটসঅ্যাপ সাপোর্ট */
+        .float-wa { position: fixed; bottom: 20px; right: 20px; background: #25d366; color: #fff; padding: 12px 18px; border-radius: 50px; text-decoration: none; font-weight: bold; font-size: 14px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); display: flex; align-items: center; gap: 8px; z-index: 999; }
+
         footer { text-align: center; padding: 20px; color: #64748b; font-size: 13px; }
     </style>
 </head>
 <body>
 
 <header>
-    <h1>EMON GAMING TOPUP</h1>
-    <p>সবচেয়ে কম দামে ও দ্রুত সময়ে গেম টপ-আপ করুন</p>
+    <h1>⚡ EMON GAMING TOPUP</h1>
+    <p>বাংলাদেশের সবচেয়ে দ্রুত ও বিশ্বস্ত গেম টপ-আপ শপ</p>
 </header>
 
+<div class="notice-bar">
+    🔥 মাত্র ৫-১০ মিনিটের মধ্যে ডেলিভারি! যেকোনো সমস্যায় সরাসরি হোয়াটসঅ্যাপে যোগাযোগ করুন।
+</div>
+
 <div class="container">
+    <!-- ইউটিউবার প্রোমো ব্যানার স্লাইডার -->
+    <div class="banner-wrapper">
+        <div class="banner-slide banner-1 active">
+            <span class="yt-tag">▶️ YOUTUBER SPECIAL PARTNER</span>
+            <div class="banner-title">🎮 ধামাকা ডায়মন্ড অফার চলছে!</div>
+            <div class="banner-sub">জনপ্রিয় গেমিং ইউটিউবারদের বিশ্বস্ত টপ-আপ পার্টনার — ১০০% সেফ ও ফাস্ট ডেলিভারি।</div>
+        </div>
+        <div class="banner-slide banner-2">
+            <span class="yt-tag">💎 WEEKLY & MONTHLY VIP</span>
+            <div class="banner-title">👑 মেম্বারশিপ নিলেই স্পেশাল ডিসকাউন্ট!</div>
+            <div class="banner-sub">কোনো আইডি পাসওয়ার্ড ছাড়াই শুধুমাত্র Player UID দিয়ে টপ-আপ করুন।</div>
+        </div>
+        <div class="banner-slide banner-3">
+            <span class="yt-tag">⚡ 24/7 INSTANT SERVICE</span>
+            <div class="banner-title">🔥 বোনাস ডায়মন্ড ইভেন্ট লাইভ!</div>
+            <div class="banner-sub">বিকাশ ও নগদে পেমেন্ট করে মাত্র ৫ মিনিটে ডায়মন্ড বুঝে নিন।</div>
+        </div>
+    </div>
+
     <!-- ধাপ ১: গেম ও প্লেয়ার আইডি -->
     <div class="card">
-        <div class="step-title"><span class="step-num">1</span> গেম এবং Player UID দিন</div>
-        <select id="gameName">
-            <option value="Free Fire (BD)">Free Fire (BD Server)</option>
-            <option value="PUBG Mobile">PUBG Mobile (UC)</option>
-        </select>
-        <input type="text" id="playerUid" placeholder="আপনার Player UID লিখুন (যেমন: 123456789)" required>
+        <div class="step-title"><span class="step-num">1</span> গেম সিলেক্ট করুন ও Player UID দিন</div>
+        <div class="game-grid">
+            <div class="game-card active" onclick="selectGame(this, 'Free Fire (BD)')">
+                <div class="game-icon">🔥</div>
+                <div class="game-name">Free Fire (BD)</div>
+            </div>
+            <div class="game-card" onclick="selectGame(this, 'PUBG Mobile')">
+                <div class="game-icon">🪖</div>
+                <div class="game-name">PUBG Mobile</div>
+            </div>
+        </div>
+        <input type="number" id="playerUid" placeholder="আপনার সঠিক Player UID লিখুন (যেমন: 123456789)" required>
     </div>
 
     <!-- ধাপ ২: প্যাকেজ সিলেক্ট -->
     <div class="card">
-        <div class="step-title"><span class="step-num">2</span> প্যাকেজ সিলেক্ট করুন</div>
-        <div class="packages" id="packageList">
+        <div class="step-title"><span class="step-num">2</span> রিচার্জ প্যাকেজ বেছে নিন</div>
+        <div class="packages">
             <div class="pkg-item" onclick="selectPkg(this, '115 Diamond', '85')">
                 <div class="pkg-diamond">💎 115 Diamond</div>
-                <div class="pkg-price">৳ 85 টাকা</div>
+                <div class="pkg-price">৳ 85</div>
             </div>
             <div class="pkg-item" onclick="selectPkg(this, '240 Diamond', '170')">
+                <span class="badge popular">POPULAR</span>
                 <div class="pkg-diamond">💎 240 Diamond</div>
-                <div class="pkg-price">৳ 170 টাকা</div>
+                <div class="pkg-price">৳ 170</div>
             </div>
             <div class="pkg-item" onclick="selectPkg(this, '610 Diamond', '420')">
                 <div class="pkg-diamond">💎 610 Diamond</div>
-                <div class="pkg-price">৳ 420 টাকা</div>
+                <div class="pkg-price">৳ 420</div>
             </div>
-            <div class="pkg-item" onclick="selectPkg(this, '1240 Diamond', '830')">
-                <div class="pkg-diamond">💎 1240 Diamond</div>
-                <div class="pkg-price">৳ 830 টাকা</div>
-            </div>
-            <div class="pkg-item" onclick="selectPkg(this, 'Weekly Membership', '160')">
-                <div class="pkg-diamond">🎟️ Weekly</div>
-                <div class="pkg-price">৳ 160 টাকা</div>
-            </div>
-            <div class="pkg-item" onclick="selectPkg(this, 'Monthly Membership', '780')">
-                <div class="pkg-diamond">👑 Monthly</div>
-                <div class="pkg-price">৳ 780 টাকা</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ধাপ ৩: পেমেন্ট -->
-    <div class="card">
-        <div class="step-title"><span class="step-num">3</span> পেমেন্ট সম্পন্ন করুন</div>
-        <div class="payment-methods">
-            <div class="pay-btn active" onclick="selectPay(this, 'bKash')">bKash</div>
-            <div class="pay-btn nagad" onclick="selectPay(this, 'Nagad')">Nagad</div>
-        </div>
-        <div class="payment-info">
-            <p><strong id="payLabel">bKash Send Money নম্বর:</strong> <span id="payNumber" style="color:#38bdf8; font-weight:bold;">01794364813</span> (Personal)</p>
-            <p style="margin-top:5px; color:#94a3b8;">উপরের নম্বরে টাকা পাঠিয়ে নিচের বক্সে আপনার নম্বর ও ট্রানজেকশন আইডি দিন।</p>
-        </div>
-        <input type="text" id="senderNumber" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন" style="margin-bottom: 10px;">
-        <input type="text" id="trxId" placeholder="Transaction ID (TrxID) লিখুন">
-    </div>
-
-    <button class="submit-btn" onclick="placeOrder()">অর্ডার কনফার্ম করুন (WhatsApp)</button>
-</div>
-
-<footer>
-    &copy; 2026 Emon Gaming Topup. সর্বস্বত্ব সংরক্ষিত।
-</footer>
-
-<script>
-    let selectedPackage = "";
-    let selectedPrice = "";
-    let selectedPayment = "bKash";
-    
-    const bkashNumber = "01794364813";
-    const nagadNumber = "01789217854";
-    const adminWhatsApp = "8801789217854"; 
-
-    function selectPkg(el, pkg, price) {
-        document.querySelectorAll('.pkg-item').forEach(item => item.classList.remove('active'));
-        el.classList.add('active');
-        selectedPackage = pkg;
-        selectedPrice = price;
-    }
-
-    function selectPay(el, method) {
-        document.querySelectorAll('.pay-btn').forEach(btn => btn.classList.remove('active'));
-        el.classList.add('active');
-        selectedPayment = method;
-
-        const payLabel = document.getElementById('payLabel');
-        const payNumber = document.getElementById('payNumber');
-
-        if (method === 'bKash') {
-            payLabel.innerText = "bKash Send Money নম্বর:";
-            payNumber.innerText = bkashNumber;
-        } else {
-            payLabel.innerText = "Nagad Send Money নম্বর:";
-            payNumber.innerText = nagadNumber;
-        }
-    }
-
-    function placeOrder() {
-        const game = document.getElementById('gameName').value;
-        const uid = document.getElementById('playerUid').value.trim();
-        const sender = document.getElementById('senderNumber').value.trim();
-        const trx = document.getElementById('trxId').value.trim();
-
-        if (!uid || !selectedPackage || !sender || !trx) {
-            alert("দয়া করে সব তথ্য সঠিকভাবে পূরণ করুন!");
-            return;
-        }
-
-        const message = `*নতুন টপ-আপ অর্ডার!* 🎮%0A%0A` +
-                        `*গেম:* ${game}%0A` +
-                        `*Player UID:* ${uid}%0A` +
-                        `*প্যাকেজ:* ${selectedPackage} (${selectedPrice} টাকা)%0A` +
-                        `*পেমেন্ট মাধ্যম:* ${selectedPayment}%0A` +
-                        `*সেন্ডার নম্বর:* ${sender}%0A` +
-                        `*TrxID:* ${trx}`;
-
-        window.open(`https://wa.me{adminWhatsApp}?text=${message}`, '_blank');
-    }
-</script>
-
-</body>
-</html>
